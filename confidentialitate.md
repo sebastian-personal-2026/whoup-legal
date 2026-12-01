@@ -88,7 +88,7 @@ minorilor (art. 6 alin. 1 lit. b și c).
 
 ### 2.4. Disponibilitatea
 
-Intenția pentru care ești disponibil (o bere, o cafea, o masă, business, sport,
+Intenția pentru care ești disponibil (un pahar, o cafea, o masă, business, sport,
 plimbat câinele, ieșit cu copiii, dating), pentru cât timp, nota liberă pe care
 o scrii („la Ceaun, pe la 19:30") și dacă ai bifat „sunt deja acolo".
 
