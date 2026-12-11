@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descarcă WHOUP</title>
+<meta name="description" content="WHOUP pe Android și pe iPhone: harta localurilor din Floreasca și oamenii care ies acum.">
+<!--
+  Linkul din reclame: trimite telefonul direct în magazinul lui, fără pași.
+  iPhone/iPad → App Store, Android → Google Play, calculator → cele două
+  butoane. Nu se indexează (e o ușă, nu o pagină) și nu intră în sitemap.
+
+  Parametrii utm_* din adresă trec mai departe la Google Play, în
+  `referrer`, ca Play Console să arate din ce reclamă vine instalarea.
+  App Store cere pentru asta un cod de furnizor (`pt`), deci acolo nu.
+-->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F8FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1220" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+  (function () {
+    var PLAY = 'https://play.google.com/store/apps/details?id=com.whoup.app';
+    var APP_STORE = 'https://apps.apple.com/ro/app/whoup/id6838723668';
+    var ua = navigator.userAgent || '';
+    // iPadOS se prezintă drept Mac; îl deosebește ecranul tactil.
+    var ios = /iPhone|iPad|iPod/.test(ua) ||
+      (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var android = /Android/.test(ua);
+    var target = null;
+    if (ios) {
+      target = APP_STORE;
+    } else if (android) {
+      var utm = [];
+      new URLSearchParams(location.search).forEach(function (v, k) {
+        if (k.indexOf('utm_') === 0) utm.push(k + '=' + v);
+      });
+      target = utm.length
+        ? PLAY + '&referrer=' + encodeURIComponent(utm.join('&'))
+        : PLAY;
+    }
+    if (target) location.replace(target);
+  })();
+</script>
+<style>
+  :root {
+    --bg: #F6F8FC;
+    --surface: #FFFFFF;
+    --text: #07172F;
+    --muted: #4F5B6E;
+    --border: #E2E8F0;
+    --link: #1D56C4;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0A1220;
+      --surface: #111B2E;
+      --text: #EEF2F8;
+      --muted: #A3AEC0;
+      --border: #1F2B42;
+      --link: #8DB4FF;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main { width: min(100% - 32px, 420px); text-align: center; padding: 32px 0; }
+  .logo { width: 160px; height: auto; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 16px 0 8px; }
+  p { color: var(--muted); margin: 0 0 24px; }
+  .stores { display: grid; gap: 12px; }
+  .store {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 52px; padding: 12px 20px;
+    border-radius: 14px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text);
+    font-weight: 600; text-decoration: none;
+  }
+  .store svg { width: 20px; height: 20px; flex: none; }
+  .more { margin-top: 24px; font-size: 15px; }
+  .more a { color: var(--link); }
+</style>
+</head>
+<body>
+<main>
+  <a href="/" aria-label="WHOUP, pagina principală">
+    <picture>
+      <source srcset="/logo-dark.webp" media="(prefers-color-scheme: dark)">
+      <img class="logo" src="/logo-light.webp" width="576" height="505" alt="WHOUP">
+    </picture>
+  </a>
+  <h1>Descarcă WHOUP</h1>
+  <p>
+    Spui pentru ce ești liber acum, o cafea, un pahar, o masă, și vezi cine mai
+    iese, lângă tine. Suntem la început în Floreasca: intră acum, iar pe măsură
+    ce vin vecinii, ne găsim pe hartă și ieșim împreună.
+  </p>
+  <p>Gratuit, pe Android și pe iPhone.</p>
+  <div class="stores">
+    <a class="store" href="https://play.google.com/store/apps/details?id=com.whoup.app">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .5.5.8.9.6l16-9.2a.7.7 0 0 0 0-1.2l-16-9.2A.6.6 0 0 0 4 2.8Z"/></svg>
+      Descarcă din Google Play
+    </a>
+    <a class="store" href="https://apps.apple.com/ro/app/whoup/id6838723668">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1.5h8A2.5 2.5 0 0 1 18.5 4v16a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 1 5.5 20V4A2.5 2.5 0 0 1 8 1.5Zm0 2a.5.5 0 0 0-.5.5v16c0 .28.22.5.5.5h8a.5.5 0 0 0 .5-.5V4a.5.5 0 0 0-.5-.5h-1.4l-.35.7a.5.5 0 0 1-.45.3h-2.6a.5.5 0 0 1-.45-.3l-.35-.7H8Z"/></svg>
+      Descarcă din App Store
+    </a>
+  </div>
+  <p class="more"><a href="/lucru-la-laptop-floreasca/">Unde lucrezi la laptop în Floreasca: 18 locuri</a></p>
+</main>
+</body>
+</html>
