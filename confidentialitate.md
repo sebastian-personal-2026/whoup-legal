@@ -5,7 +5,7 @@ permalink: /confidentialitate
 
 <!-- GENERAT de scripts/build-legal-site.mjs. Nu se editează aici:
      sursa este docs/confidentialitate.md, iar modificările de aici se pierd. -->
-**Ultima actualizare: 16 noiembrie 2026**
+**Ultima actualizare: 21 decembrie 2026**
 
 Adresa publică a acestui document:
 <https://whoup.ro/confidentialitate>
@@ -20,7 +20,7 @@ sensibil e lucrul ăsta, l-am construit cu trei reguli pe care le poți verifica
 în felul în care se comportă aplicația:
 
 1. **Poziția ta exactă nu ajunge niciodată la alți utilizatori.** Serverul o
-   primește, dar celorlalți le dă doar celula de aproximativ 250 de metri în
+   primește, dar celorlalți le dă doar celula de aproximativ 150 de metri în
    care te afli. Doi oameni din aceeași celulă primesc exact aceleași
    coordonate.
 2. **Poziția se stochează doar cât timp ești disponibil.** Când oprești
@@ -112,10 +112,16 @@ Ce se întâmplă exact cu ea:
 - **Telefonul trimite poziția exactă** către serverul nostru, dar numai cât
   timp ai o disponibilitate activă **și** ai pornită setarea „Apari pe hartă".
 - **Serverul o stochează**, ca să poată calcula ce e în jurul tău.
-- **Ceilalți utilizatori primesc doar celula de ~250 m** în care te afli,
+- **Ceilalți utilizatori primesc doar celula de ~150 m** în care te afli,
   rotunjită mereu la fel (nu cu zgomot aleatoriu, tocmai ca nimeni să nu poată
   deduce poziția exactă făcând media mai multor măsurători). Distanța afișată
-  se calculează din poziția deja rotunjită.
+  se calculează din poziția deja rotunjită. Până pe 16 decembrie 2026 celula
+  avea ~250 m.
+- **Numele tău apare lângă marcajul de pe hartă doar pentru oamenii cu care
+  ai deja o conversație.** Pentru toți ceilalți, pe hartă se vede doar iconița
+  intenției, iar numele apare abia când cineva atinge marcajul și deschide
+  cardul. Dacă ștergi conversația sau blochezi persoana, numele tău nu-i mai
+  apare pe hartă.
 - **Când oprești disponibilitatea, rândul cu poziția se șterge.** La fel dacă
   oprești „Apari pe hartă" sau dacă te deconectezi. Dacă disponibilitatea
   expiră singură, serverul șterge poziția în cel mult cinci minute — fără să
@@ -220,6 +226,28 @@ politicile Apple, respectiv Google.
 
 **Temei:** executarea contractului.
 
+### 2.12. Contoare fără nume
+
+Aplicația ne spune când e deschisă și când folosești câteva lucruri din ea:
+deschizi cardul unui local, apeși o scurtătură de deasupra hărții („Lucru la
+laptop”), „Cum ajung” sau „Trimite unui prieten”. Fiecare devine un rând cu
+patru informații: **ce s-a întâmplat, dacă telefonul e iPhone sau Android,
+dacă aveai cont și momentul.**
+
+Rândul **nu conține** contul tău, numele localului, poziția sau vreun
+identificator al telefonului ori al instalării. Deci nu se poate lega de tine
+și nici de celelalte rânduri ale tale: nu putem afla ce a făcut un om anume.
+Ca să nu numere de două ori prima deschidere, aplicația ține minte pe telefonul
+tău doar că a mai fost deschisă; informația asta nu pleacă de pe telefon. Ca
+orice cerere către server, și aceasta trece prin Supabase, care vede adresa IP
+a telefonului; noi n-o scriem în contoare.
+
+Le folosim doar ca să numărăm câți oameni deschid aplicația și ce le e util.
+Se șterg automat după un an.
+
+**Temei:** interesul legitim de a afla dacă aplicația e utilă și ce trebuie
+îmbunătățit.
+
 ---
 
 ## 3. Cui transmitem datele
@@ -260,6 +288,7 @@ aprobate de Comisia Europeană.
 | Blocările | Cât timp ai cont, sau până le anulezi tu |
 | Raportările | Se păstrează și după ștergerea contului celui care a raportat, fără legătura cu el. Cele despre un cont șters: un an de la ștergere, apoi se șterg automat |
 | Erorile tehnice | Cel mult 90 de zile |
+| Contoarele fără nume | Un an, apoi se șterg automat |
 
 ---
 
