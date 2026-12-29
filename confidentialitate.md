@@ -5,7 +5,7 @@ permalink: /confidentialitate
 
 <!-- GENERAT de scripts/build-legal-site.mjs. Nu se editează aici:
      sursa este docs/confidentialitate.md, iar modificările de aici se pierd. -->
-**Ultima actualizare: 21 decembrie 2026**
+**Ultima actualizare: 29 decembrie 2026**
 
 Adresa publică a acestui document:
 <https://whoup.ro/confidentialitate>
@@ -230,7 +230,9 @@ politicile Apple, respectiv Google.
 
 Aplicația ne spune când e deschisă și când folosești câteva lucruri din ea:
 deschizi cardul unui local, apeși o scurtătură de deasupra hărții („Lucru la
-laptop”), „Cum ajung” sau „Trimite unui prieten”. Fiecare devine un rând cu
+laptop”), alegi o intenție pe banda de jos a hărții, deschizi o listă din
+„Descoperă”, apeși „Surprinde-mă”, „Cum ajung” sau „Trimite unui prieten”.
+Fiecare devine un rând cu
 patru informații: **ce s-a întâmplat, dacă telefonul e iPhone sau Android,
 dacă aveai cont și momentul.**
 
@@ -244,6 +246,11 @@ a telefonului; noi n-o scriem în contoare.
 
 Le folosim doar ca să numărăm câți oameni deschid aplicația și ce le e util.
 Se șterg automat după un an.
+
+Locurile pe care le salvezi (inima de pe cardul unui loc) și cele pe care
+le-ai deschis stau **doar pe telefonul tău**, ca aplicația să-ți arate
+„Salvate” și „Încă nedescoperite”. Nu pleacă spre noi și se șterg odată cu
+aplicația.
 
 **Temei:** interesul legitim de a afla dacă aplicația e utilă și ce trebuie
 îmbunătățit.
